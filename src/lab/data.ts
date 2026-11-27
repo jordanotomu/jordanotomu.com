@@ -14,7 +14,7 @@ export const links = {
 };
 
 export const bio = [
-    "hi, i'm jordan. a cs student at the university of houston who interned at snap this past summer and is heading back full-time as a software engineer in nyc in 2027.",
+    "hi, i'm jordan. a cs student at the university of houston who spent this past summer as a software engineering intern at snap.",
     "most of my time goes into building: systems, infra, saas, and the occasional side experiment. when i'm not writing code i'm trenching crypto markets, watching tv and documentaries, listening to music, or deep in history and geography.",
     "i like small, well-crafted things. i think the best way to learn is to build it badly first, then do it well.",
 ];
@@ -64,7 +64,7 @@ async function withContent<T extends { data: any }>(entries: T[]) {
 
 export async function loadContent() {
     const [experience, education, projects] = await Promise.all([
-        getCollection("experience").then(withContent),
+        getCollection("experience", (e) => !e.data.hidden).then(withContent),
         getCollection("education").then(withContent),
         getCollection("projects").then(withContent),
     ]);
