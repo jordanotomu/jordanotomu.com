@@ -13,6 +13,7 @@ const experience = defineCollection({
         logoAlt: z.string().optional(),
         sub: z.string().optional(),
         order: z.number().default(0),
+        hidden: z.boolean().default(false),
     }),
 });
 
