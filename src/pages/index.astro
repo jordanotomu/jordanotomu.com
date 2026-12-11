@@ -170,7 +170,7 @@ const folders = [
                             <legend>Receipts</legend>
                             <div class="receipts">
                                 {ugc.results.map((r) => (
-                                    <button class="receipt" data-src={r.src} data-label={r.label} data-caption={r.caption}>
+                                    <button class:list={["receipt", { dark: r.dark }]} data-src={r.src} data-label={r.label} data-caption={r.caption}>
                                         <img src={r.src} alt={r.caption} loading="lazy" />
                                         <span>{r.label}</span>
                                     </button>
@@ -350,9 +350,11 @@ const folders = [
     .platforms b { font-weight: normal; font-size: 20px; }
     .ugc .tier1 { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 10px; }
     .tier1 :global(.px-icon) { margin-top: 4px; }
-    .receipts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .receipts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .receipt { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; cursor: pointer; min-width: 0; }
-    .receipt img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top left; border: 2px inset #fff; }
+    /* screenshots differ in shape, so each one sits whole inside the same frame */
+    .receipt img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; padding: 6px; background: #fff; border: 2px inset #fff; }
+    .receipt.dark img { background: #0f0f0f; }
     .receipt span { font-size: 16px; align-self: flex-start; }
     .receipt:hover span, .receipt:focus-visible span { background: #000080; color: #fff; outline: 1px dotted #000; }
     /* receipts open full size in a win98 picture window */
