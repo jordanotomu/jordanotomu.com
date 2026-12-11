@@ -24,16 +24,27 @@ export const motto = { text: "those who know do not speak; those who speak do no
 export const ugc = {
     headline: "$30K/mo ugc creator",
     sub: "short-form videos for consumer apps.",
+    // figures come from the analytics dashboards in `results` (pulled dec 11, 2026)
     stats: [
-        { value: "250M+", label: "views in ~6 months" },
-        { value: "120K+", label: "followers across all platforms" },
-        { value: "16.1M", label: "on one video" },
+        { value: "250M+", label: "total views across platforms" },
+        { value: "165K+", label: "followers across all platforms" },
+        { value: "16.1M", label: "views on one video" },
+        { value: "5.6M", label: "likes on tiktok" },
+        { value: "$44K", label: "earned in 60 days from one app program" },
+        { value: "72.5K", label: "subscribers on youtube" },
     ],
+    platforms: [
+        { name: "TikTok", audience: "35K followers", views: "95.6M", period: "past year", highlight: "5.6M likes · 700K shares" },
+        { name: "Facebook", audience: "49K followers", views: "69.8M", period: "2026", highlight: "1.5M interactions" },
+        { name: "YouTube Shorts", audience: "72.5K subscribers", views: "26.7M", period: "28 days (oct)", highlight: "+29.5K subscribers in 28 days" },
+        { name: "Snapchat", audience: "2.2K followers", views: "1.7M", period: "past 90 days", highlight: "70K likes · 17.7K shares" },
+    ],
+    tier1: "~95% of my audience is in the u.s., u.k., canada and australia.",
     results: [
-        { src: "/assets/ugc/yt-studio-28d.jpg", caption: "25M+ views in a single month on YouTube Shorts." },
-        { src: "/assets/ugc/tiktok-365d.jpg", caption: "85M+ views and 5M+ likes on TikTok in ~6 months." },
-        { src: "/assets/ugc/fb-2026.jpg", caption: "65M+ views on Facebook in ~6 months." },
-        { src: "/assets/ugc/sideshift-oct.jpg", caption: "$29K+ earned in October from one app program." },
+        { src: "/assets/ugc/yt-studio-28d.jpg", label: "YouTube · 28 days", caption: "26.7M views and +29.5K subscribers on YouTube Shorts in 28 days." },
+        { src: "/assets/ugc/tiktok-dec.jpg", label: "TikTok · 1 year", caption: "95.6M views, 5.6M likes and 700K shares on TikTok over the past year." },
+        { src: "/assets/ugc/fb-dec.jpg", label: "Facebook · 2026", caption: "69.8M views and 1.5M interactions on Facebook this year." },
+        { src: "/assets/ugc/sideshift-dec.jpg", label: "Earnings · Cantina", caption: "$44,540 earned from one app program since september, $33K of it in october." },
     ],
     brands: [
         { name: "Cantina", logo: "/assets/logos/cantina.png", dates: "Sep 2026 – now", wordmark: true },

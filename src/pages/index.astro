@@ -157,9 +157,26 @@ const folders = [
                         <div class="stats">
                             {ugc.stats.map((s) => <div class="stat"><b>{s.value}</b><span>{s.label}</span></div>)}
                         </div>
-                        <div class="shots">
-                            {ugc.results.map((r) => <figure><img src={r.src} alt="" loading="lazy" /><figcaption>{r.caption}</figcaption></figure>)}
-                        </div>
+                        <table class="details platforms">
+                            <thead><tr><th>Platform</th><th>Audience</th><th>Views</th><th class="hide-sm">Period</th><th class="hide-sm">Highlight</th></tr></thead>
+                            <tbody>
+                                {ugc.platforms.map((p) => (
+                                    <tr><td><PixelIcon name="film" size={16} />{p.name}</td><td>{p.audience}</td><td><b>{p.views}</b></td><td class="hide-sm">{p.period}</td><td class="hide-sm">{p.highlight}</td></tr>
+                                ))}
+                            </tbody>
+                        </table>
+                        <p class="tier1"><PixelIcon name="globe" size={16} /><span><b>tier 1 audience:</b> {ugc.tier1}</span></p>
+                        <fieldset>
+                            <legend>Receipts</legend>
+                            <div class="receipts">
+                                {ugc.results.map((r) => (
+                                    <button class="receipt" data-src={r.src} data-label={r.label} data-caption={r.caption}>
+                                        <img src={r.src} alt={r.caption} loading="lazy" />
+                                        <span>{r.label}</span>
+                                    </button>
+                                ))}
+                            </div>
+                        </fieldset>
                         <fieldset>
                             <legend>Brands</legend>
                             <div class="brands">
@@ -178,7 +195,16 @@ const folders = [
                             </div>
                         </fieldset>
                         <p>{ugc.tool.blurb} <a href={ugc.tool.url} target="_blank" rel="noopener">fakechat →</a></p>
-                        <p>brand deals: <b>{links.ugcEmail}</b></p>
+                        <dialog class="window viewer" id="viewer">
+                            <div class="title-bar">
+                                <div class="title-bar-text" id="viewer-title">Image Viewer</div>
+                                <div class="title-bar-controls"><button aria-label="Close" id="viewer-close"></button></div>
+                            </div>
+                            <div class="window-body">
+                                <img id="viewer-img" alt="" />
+                                <p id="viewer-cap"></p>
+                            </div>
+                        </dialog>
                     </section>
 
                     <section data-view="music" hidden class="music">
@@ -318,10 +344,24 @@ const folders = [
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
     .stat { display: flex; flex-direction: column; padding: 8px; background: #c0c0c0; box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf; }
     .stat b { font-size: 32px; font-weight: normal; line-height: 1; }
-    .shots { display: grid; gap: 10px; }
-    .shots figure { margin: 0; }
-    .shots img { display: block; border: 2px inset #fff; }
-    .shots figcaption { margin-top: 3px; }
+    .stat span { margin-top: 4px; }
+    .platforms { margin-bottom: 10px; }
+    .platforms th { position: static; }
+    .platforms b { font-weight: normal; font-size: 20px; }
+    .ugc .tier1 { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 10px; }
+    .tier1 :global(.px-icon) { margin-top: 4px; }
+    .receipts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .receipt { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; cursor: pointer; min-width: 0; }
+    .receipt img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top left; border: 2px inset #fff; }
+    .receipt span { font-size: 16px; align-self: flex-start; }
+    .receipt:hover span, .receipt:focus-visible span { background: #000080; color: #fff; outline: 1px dotted #000; }
+    /* receipts open full size in a win98 picture window */
+    .viewer { padding: 3px; border: 0; width: min(920px, 94vw); max-height: 92vh; color: inherit; }
+    .viewer::backdrop { background: rgba(0, 0, 0, 0.35); }
+    .viewer .title-bar { cursor: move; touch-action: none; user-select: none; }
+    .viewer .window-body { margin: 6px; }
+    .viewer img { display: block; width: 100%; max-height: 72vh; object-fit: contain; background: #fff; border: 2px inset #fff; }
+    .viewer p { margin: 8px 0 2px; font-size: 16px; }
     /* every brand gets the same logo slot so names line up row to row */
     .brands { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px 16px; }
     .brand { display: grid; grid-template-columns: 76px 1fr; gap: 10px; align-items: center; }
@@ -380,8 +420,9 @@ const folders = [
         .brands { grid-template-columns: 1fr 1fr; gap: 14px 12px; }
         .brand { grid-template-columns: 1fr; gap: 4px; align-items: start; }
         .brand-logo { justify-content: flex-start; }
-        .stats { grid-template-columns: 1fr 1fr 1fr; }
-        .stat b { font-size: 16px; }
+        .stats { grid-template-columns: 1fr 1fr; }
+        .stat b { font-size: 24px; }
+        .receipts { grid-template-columns: 1fr 1fr; }
         .bigicons { grid-template-columns: repeat(3, 1fr); padding: 10px; }
         .bigicon { width: 100%; }
         .music { padding: 8px; }
@@ -485,6 +526,31 @@ const folders = [
     setInterval(pollNow, 30_000);
     document.getElementById("np-play")!.addEventListener("click", () => {
         player.dataset.state = player.dataset.state === "playing" ? "idle" : "playing";
+    });
+
+    // ugc receipts: open the screenshot in a draggable image viewer window
+    const viewer = document.getElementById("viewer") as HTMLDialogElement;
+    const viewerImg = document.getElementById("viewer-img") as HTMLImageElement;
+    let dx = 0, dy = 0;
+    document.querySelectorAll<HTMLButtonElement>(".receipt").forEach((b) => b.addEventListener("click", () => {
+        viewerImg.src = b.dataset.src!;
+        viewerImg.alt = b.dataset.caption!;
+        document.getElementById("viewer-title")!.textContent = `${b.dataset.label} - Image Viewer`;
+        document.getElementById("viewer-cap")!.textContent = b.dataset.caption!;
+        dx = dy = 0;
+        viewer.style.translate = "";
+        viewer.showModal();
+    }));
+    document.getElementById("viewer-close")!.addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+    const bar = viewer.querySelector<HTMLElement>(".title-bar")!;
+    bar.addEventListener("pointerdown", (e) => {
+        if ((e.target as HTMLElement).closest("button")) return;
+        const sx = e.clientX - dx, sy = e.clientY - dy;
+        const move = (m: PointerEvent) => { dx = m.clientX - sx; dy = m.clientY - sy; viewer.style.translate = `${dx}px ${dy}px`; };
+        bar.setPointerCapture(e.pointerId);
+        bar.addEventListener("pointermove", move);
+        bar.addEventListener("pointerup", () => bar.removeEventListener("pointermove", move), { once: true });
     });
 
     history.replaceState({ view: fromHash(), depth: 0 }, "", urlFor(fromHash()));
