@@ -30,11 +30,11 @@ export const onRepeat = [
         art: "https://i.scdn.co/image/ab67616d00001e027e7e5dd9d1ab19fcded8a17f",
     },
     {
-        name: "In This Darkness",
-        artist: "Clara La San",
-        album: "In This Darkness · 2023",
-        url: "https://open.spotify.com/track/0bmVH05tjN9jVh3kB1TfpR",
-        art: "https://i.scdn.co/image/ab67616d00001e02787a0dbfa43cdc88d0c484dc",
+        name: "Like Smoke",
+        artist: "Amy Winehouse, Nas",
+        album: "Lioness: Hidden Treasures · 2011",
+        url: "https://open.spotify.com/track/2r45rookK2awLkiOHOef1o",
+        art: "https://i.scdn.co/image/ab67616d00001e024c896e873306c17847c254e9",
     },
 ];
 
