@@ -36,12 +36,12 @@ export const ugc = {
     platforms: [
         { name: "TikTok", audience: "35K followers", views: "95.6M", period: "past year", highlight: "5.6M likes · 700K shares" },
         { name: "Facebook", audience: "49K followers", views: "69.8M", period: "2026", highlight: "1.5M interactions" },
-        { name: "YouTube Shorts", audience: "72.5K subscribers", views: "69.0M", period: "2026", highlight: "+73K subscribers this year" },
+        { name: "YouTube", audience: "72.5K subscribers", views: "69.0M", period: "2026", highlight: "+73K subscribers this year" },
         { name: "Snapchat", audience: "2.2K followers", views: "1.7M", period: "past 90 days", highlight: "70K likes · 17.7K shares" },
     ],
     tier1: "~95% of my audience is in the u.s., u.k., canada and australia.",
     results: [
-        { src: "/assets/ugc/yt-90d.jpg", dark: true, label: "YouTube · 90 days", caption: "50.6M views and +57K subscribers on YouTube Shorts in 90 days." },
+        { src: "/assets/ugc/yt-90d.jpg", dark: true, label: "YouTube · 90 days", caption: "50.6M views and +57K subscribers on YouTube in 90 days." },
         { src: "/assets/ugc/tiktok-dec.jpg", label: "TikTok · 1 year", caption: "95.6M views, 5.6M likes and 700K shares on TikTok over the past year." },
         { src: "/assets/ugc/fb-dec.jpg", label: "Facebook · 2026", caption: "69.8M views and 1.5M interactions on Facebook this year." },
         { src: "/assets/ugc/sideshift-dec.jpg", label: "Earnings · Cantina", caption: "$44,540 earned from one app program, $33K of it in october." },
