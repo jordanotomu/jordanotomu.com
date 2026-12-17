@@ -84,6 +84,7 @@ const folders = [
                             <div class="md"><Content /></div>
                             {data.metrics.map((m: { value: string; label: string }) => <div class="kv"><span>{m.label}</span><b>{m.value}</b></div>)}
                             <div class="muted small">{data.stack.join(" · ")}</div>
+                            {data.url && <p><a href={data.url} target="_blank" rel="noopener">{data.url.includes("github.com") ? "view on github" : "open it"} →</a></p>}
                         </div>
                     ))}
                     {education.map(({ data, Content }, i) => (
