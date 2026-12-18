@@ -2,14 +2,12 @@
 company: "JPMorgan Chase"
 role: "code for good hackathon"
 place: "Plano, TX · on-site"
-dates: "Oct 2025"
-start: 2025-10-15
+dates: "Oct 2024"
+start: 2024-10-15
 logo: "jpmc"
 logoAlt: "JPMorgan Chase"
-order: 70
+order: 30
 ---
 
-- Built a full-stack mentorship web app in **24 hours** to connect girls in STEM with mentors.
-- Developed a **React + TypeScript** frontend and **FastAPI** backend on **SQLite Cloud**.
-- Integrated AI-based mentor matching, **Firebase** authentication, and event hosting with RSVP tools.
-- Presented the project to JPMorgan engineers and nonprofit leaders at the closing showcase.
+- Led a **6-person team** to ship an alumni mentorship platform for a STEM nonprofit in **24 hours**.
+- Built profile-based mentor matching and dashboards for **100+** mentees with **React**, **TypeScript**, and **FastAPI**.

@@ -1,13 +1,13 @@
 ---
 title: "ATSify"
-tag: "acquired"
+tag: "sold"
 tier: "hero"
-stack: ["React", "TypeScript", "Deno", "Stripe", "Tailwind"]
+stack: ["React", "TypeScript", "Python", "Deno", "Stripe"]
 metrics:
-    - { value: "$6K/mo", label: "revenue" }
-    - { value: "500+", label: "active users" }
-    - { value: "acquired", label: "exit" }
+    - { value: "$2,000+", label: "net revenue in 2 weeks" }
+    - { value: "500+", label: "users" }
+    - { value: "sold", label: "exit" }
 order: 100
 ---
 
-full-stack SaaS platform with an AI-powered ATS resume scanner and LinkedIn automation. grew to **$6K/mo** and was **acquired**. built a RESTful backend on **Deno serverless**, **Stripe** subscription & webhook-based payment processing, and a Chrome extension with real-time data sync.
+full-stack SaaS for AI resume analysis and LinkedIn job-application automation. reached **500+ users** and **$2,000+** net revenue in two weeks before the product was **sold**. built the **Deno serverless** REST API, **Stripe** billing with webhooks, authentication, and a Chrome extension with real-time sync to the web app.
