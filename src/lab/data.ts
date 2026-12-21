@@ -22,7 +22,7 @@ export const bio = [
 export const motto = { text: "those who know do not speak; those who speak do not know.", by: "laozi" };
 
 export const ugc = {
-    headline: "$30K/mo ugc creator",
+    headline: "ugc creator",
     sub: "short-form videos for consumer apps.",
     // figures come from the analytics dashboards in `results` (pulled dec 11, 2026)
     stats: [
