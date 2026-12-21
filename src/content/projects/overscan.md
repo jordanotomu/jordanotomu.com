@@ -4,6 +4,7 @@ url: "https://github.com/jordanotomu/overscan"
 tag: "data video engine"
 tier: "featured"
 stack: ["TypeScript", "Node.js", "ffmpeg"]
+demo: { src: "/assets/projects/overscan.gif", alt: "electricity use in texas, february 2021: the line climbs to a record, then drops by more than a third within a day during the blackout." }
 order: 106
 ---
 

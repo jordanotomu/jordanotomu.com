@@ -6,6 +6,7 @@ tier: "featured"
 stack: ["Go", "Raft", "no dependencies"]
 metrics:
     - { value: "2,000 fault runs", label: "per test pass" }
+demo: { src: "/assets/projects/raft98.gif", alt: "one node is cut off with the leader and a write there goes nowhere. the other three elect a new leader and carry on." }
 order: 108
 ---
 

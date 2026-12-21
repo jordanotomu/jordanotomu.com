@@ -42,6 +42,7 @@ const projects = defineCollection({
         metrics: z
             .array(z.object({ value: z.string(), label: z.string() }))
             .default([]),
+        demo: z.object({ src: z.string(), alt: z.string() }).optional(),
         order: z.number().default(0),
     }),
 });

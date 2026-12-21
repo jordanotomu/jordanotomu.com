@@ -6,6 +6,7 @@ tier: "featured"
 stack: ["Go", "Vercel", "GitHub Actions"]
 metrics:
     - { value: "6 apps", label: "previewed" }
+demo: { src: "/assets/projects/cropmark.jpg", alt: "cropmark checking jordanotomu.com: the red square shows where apps crop the preview picture, beside six cards and the tags to change." }
 order: 104
 ---
 

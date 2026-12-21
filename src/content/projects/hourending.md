@@ -7,6 +7,7 @@ stack: ["Python", "scikit-learn", "pandas", "TypeScript", "GitHub Actions"]
 metrics:
     - { value: "1.80% vs 2.31%", label: "error vs ERCOT, 2022–2026" }
     - { value: "15 of 20", label: "4CP peaks flagged" }
+demo: { src: "/assets/projects/hourending.png", alt: "the live strip chart: observed Texas load in black, the forecast in red with its 80% and 95% ranges, and ERCOT's forecast in grey." }
 order: 110
 ---
 
